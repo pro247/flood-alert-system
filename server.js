@@ -26,9 +26,9 @@ const FLOOD_THRESHOLD = 2.5; // meters
 
 // --- Subscribers list ---
 const subscribers = [
-    { name: 'Mary Banda', phone: '+265991001001', zone: 'Zone A', channel: 'sms' },
+    { name: 'Tamanda Kamoto', phone: '+265991001001', zone: 'Zone A', channel: 'sms' },
     { name: 'John Phiri', phone: '+265991001002', zone: 'Zone A', channel: 'ws' },
-    { name: 'Grace Tembo', phone: '+265991001003', zone: 'Zone B', channel: 'sms' },
+    { name: 'Doreen Abel', phone: '+265991001003', zone: 'Zone B', channel: 'sms' },
     { name: 'Peter Mwale', phone: '+265991001004', zone: 'Zone B', channel: 'ws' },
 ];
 
@@ -67,6 +67,7 @@ app.post('/alert', async (req, res) => {
     const wsTargets = targets.filter(s => s.channel === 'ws');
 
     const message = `FLOOD ALERT: Water level ${level}m in ${zone || 'your area'}. Move to higher ground immediately.`;
+    //const message = `FLOOD ALERT: Madzi anu pa mlingo wa ${level}m mudera ${zone || 'lanu'}. pitani ku malo okwera msanga.`;
 
     // Send SMS via Africa's Talking
     if (smsTargets.length > 0) {
